@@ -3,7 +3,7 @@
 z:\w> mkdir evita
 z:\w> cd evita
 z:\w\evita> git clone https://github.com/eval1749/evita.git src
-z:\w\evita> src\tools\razzle\setup-razzle.cmd
+z:\w\evita> gclient config --verbose --name=src --deps-file=.DEPS.git git+https://github.com/eval1749/evita.git
 z:\w\evita> cd src
 z:\w\evita\src> build\setup_ninja.cmd
 z:\w\evita\src> ninja -C ..\out\Debug
