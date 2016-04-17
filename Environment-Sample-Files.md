@@ -1,9 +1,9 @@
 # Files
-## \users\foo\_netrc
+## /users/foo/_netrc
 ```
 machine github.com login eval1749 password __PASSWORD__
 ```
-## \users\foo\.gitconfig
+## /users/foo/.gitconfig
 ```
 [push]
 	default = simple
