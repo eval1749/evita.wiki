@@ -62,6 +62,7 @@ if "%WindowsSdkDir:~-1%"=="\" set WindowsSdkDir=%WindowsSdkDir:~,-1%
 ```
 
 # aliases.txt
+```
 l=ls -F $*
 ll=ls -lFA $*
 la=ls -FA $*
@@ -70,3 +71,4 @@ la=ls -FA $*
 ....=cd ..\..\..
 .....=cd ..\..\..\..
 edit=evita $*
+```
