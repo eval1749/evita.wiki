@@ -13,40 +13,38 @@ machine github.com login eval1749 password __PASSWORD__
 ```
 ## razzle.cmd
 ```
+@echo off
 : since python dosn't recognize 65001(UTF-8), we use 1252(ISO-8859-1)
-chcp 1252
-title VC Razzle
+title Evita Razzle
 
-doskey /macrofile=alias.txt
+doskey /macrofile=aliases.txt
 
-: if exist d:\archives\sys\x86\gnu path d:\bin;d:\archives\sys\x86\gnu;%evita%;%path%;d:\w\depot_tools
 
-path d:\bin;%path%;
+set DEPOT_TOOLS_DIR=c:\src\depot_tools
 
 : Add depot tools
-path %path%;d:\w\depot_tools
+path %path%;%DEPOT_TOOLS_DIR%
 
 : workaround for BUILD.gn rebuild
-PATH %PATH%;d:\w\depot_tools\python276_bin
+PATH %PATH%;%DEPOT_TOOLS_DIR%\python276_bin
 
 
 : Add Unix tools
-path %path%;d:\w\depot_tools\git-2.7.4-64_bin\usr\bin
+path %path%;%DEPOT_TOOLS_DIR%\git-2.7.4-64_bin\usr\bin
 
-path %path%;c:\Program Files\Java\jre7\bin
-path %path%;k:\archives\sys\x86\gnu
-path %path%;c:\bin
+path %path%;c:\Program Files\Java\jre8\bin
+path %path%;c:\src\bin
 
 : For ~/.netrc
 : See http://dev.chromium.org/developers/how-tos/get-the-code
 set HOME=%USERPROFILE%
-set TMP=d:\tmp
-set TEMP=d:\tmp
+set TMP=c:\tmp
+set TEMP=c:\tmp
 
 : http://dev.chromium.org/developers/how-tos/build-instructions-windows
 set DEPOT_TOOLS_WIN_TOOLCHAIN=0
-set GYP_MSVS_VERSION=2015
-set GYP_MSVS_OVERRIDE_PATH=C:\Program Files (x86)\Microsoft Visual Studio 14.0
+:set GYP_MSVS_VERSION=2015
+:set GYP_MSVS_OVERRIDE_PATH=C:\Program Files (x86)\Microsoft Visual Studio 14.0
 
 : build/vs_toolchain.py still doesn't work with VS2015.
 : set DEPOT_TOOLS_WIN_TOOLCHAIN=1
@@ -55,10 +53,16 @@ set GYP_MSVS_OVERRIDE_PATH=C:\Program Files (x86)\Microsoft Visual Studio 14.0
 PATH %PATH%;C:\Program Files (x86)\Graphviz2.38\bin
 
 call "%VS140COMNTOOLS%..\..\VC\vcvarsall.bat" x64
-cd %vcinstalldir%
+: cd %vcinstalldir%
 
 : Remove trailing backslash
 if "%WindowsSdkDir:~-1%"=="\" set WindowsSdkDir=%WindowsSdkDir:~,-1%
+echo =
+echo = DEPOT_TOOLS=%DEPOT_TOOLS_DIR%
+echo = DEPOT_TOOLS_WIN_TOOLCHAIN=%DEPOT_TOOLS_WIN_TOOLCHAIN%
+echo = GYP_MSVS_VERSION=%GYP_MSVS_VERSION%
+echo = 
+chcp 1252
 ```
 
 # aliases.txt
