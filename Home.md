@@ -19,3 +19,10 @@ z:\w\evita\src> ninja -C ..\out\Debug
 7. git merge BRANCH_NAME
 8. git push
 9. git push origin :BRANCH_NAME
+
+# %HOME%\_netrc
+```
+machine github.com
+login ~~~email address~~~
+password ~~~passowrd~~~
+```
