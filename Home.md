@@ -1,3 +1,12 @@
+# Git-Credential-Manager-for-Windows
+* http://crrev.com/c/617502 win_toolchain: avoid dialog from GCM post git 2.14 on Windows
+
+git\mingw64\libexec\git-core
+git-credential-manager.exe uses GitHub.Authentication.exe@1.3.0
+But the directory doesn't have GitHub.Authentication.exe
+
+C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\mingw32\libexec\git-core has GitHub.Authentication.exe@1.2.0
+
 # Initial checkout
 ```
 z:\w> mkdir evita
